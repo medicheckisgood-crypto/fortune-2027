@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027년 나의 운세, 가족의 운세, 그리고 새해 건강까지 | 한국건강관리협회 부산서부지부</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand-badge">한국건강관리협회 부산서부지부</div>
+        <span class="season-tag">2027 정미년(丁未年) 새해 캠페인</span>
+      </div>
+    </header>
+
+    <main id="inputView" class="view-section active">
+      <section class="hero-card">
+        <p class="hero-eyebrow">2027년 정미년 새해 특별 기획</p>
+        <h1 class="hero-title">
+          2027년 나의 운세,<br />
+          가족의 운세,<br />
+          그리고 새해 건강까지
+        </h1>
+        <p class="hero-desc">
+          생년월일과 태어난 시간을 바탕으로 정통 오행 흐름과<br />
+          2027년 한 해의 건강한 생활 리듬을 살펴보세요.
+        </p>
+      </section>
+
+      <form id="fortuneForm" class="input-card" novalidate>
+        <h2 class="section-heading">기본정보 입력</h2>
+
+        <div class="form-group">
+          <label for="userName" class="form-label">이름 또는 별칭 <span class="opt">(선택)</span></label>
+          <input
+            type="text"
+            id="userName"
+            name="userName"
+            class="form-input"
+            maxlength="12"
+            placeholder="예: 홍길동 (미입력 시 '나'로 표시)"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">성별 <span class="req">*</span></span>
+          <div class="radio-grid two-col" role="radiogroup" aria-label="성별 선택">
+            <label class="radio-box">
+              <input type="radio" name="gender" value="M" checked />
+              <span>남성</span>
+            </label>
+            <label class="radio-box">
+              <input type="radio" name="gender" value="F" />
+              <span>여성</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">달력 기준 <span class="req">*</span></span>
+          <div class="radio-grid three-col" role="radiogroup" aria-label="양력 음력 선택">
+            <label class="radio-box">
+              <input type="radio" name="calType" value="solar" checked />
+              <span>양력</span>
+            </label>
+            <label class="radio-box">
+              <input type="radio" name="calType" value="lunar" />
+              <span>음력(평달)</span>
+            </label>
+            <label class="radio-box">
+              <input type="radio" name="calType" value="leap" />
+              <span>음력(윤달)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">생년월일 <span class="req">*</span></span>
+          <div class="date-grid">
+            <select id="birthYear" name="birthYear" class="form-select" aria-label="출생 연도"></select>
+            <select id="birthMonth" name="birthMonth" class="form-select" aria-label="출생 월"></select>
+            <select id="birthDay" name="birthDay" class="form-select" aria-label="출생 일"></select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="label-row">
+            <label for="birthTime" class="form-label">태어난 시간</label>
+            <label class="check-label">
+              <input type="checkbox" id="timeUnknown" name="timeUnknown" />
+              <span>태어난 시간 모름</span>
+            </label>
+          </div>
+          <select id="birthTime" name="birthTime" class="form-select">
+            <option value="00:00">자시 (23:30 ~ 01:29)</option>
+            <option value="02:00">축시 (01:30 ~ 03:29)</option>
+            <option value="04:00">인시 (03:30 ~ 05:29)</option>
+            <option value="06:00">묘시 (05:30 ~ 07:29)</option>
+            <option value="08:00">진시 (07:30 ~ 09:29)</option>
+            <option value="10:00">사시 (09:30 ~ 11:29)</option>
+            <option value="12:00" selected>오시 (11:30 ~ 13:29)</option>
+            <option value="14:00">미시 (13:30 ~ 15:29)</option>
+            <option value="16:00">신시 (15:30 ~ 17:29)</option>
+            <option value="18:00">유시 (17:30 ~ 19:29)</option>
+            <option value="20:00">술시 (19:30 ~ 21:29)</option>
+            <option value="22:00">해시 (21:30 ~ 23:29)</option>
+          </select>
+          <p id="timeNotice" class="helper-text">
+            * 태어난 시간을 모르시면 체크해 주세요. 시주를 제외한 3주 기준으로 정밀 분석합니다.
+          </p>
+        </div>
+
+        <div class="form-group">
+          <label for="birthRegion" class="form-label">출생 지역 <span class="opt">(자연시 보정)</span></label>
+          <select id="birthRegion" name="birthRegion" class="form-select">
+            <option value="-24" selected>부산·경남 (-24분 표준 보정)</option>
+            <option value="-32">서울·경기·인천 (-32분)</option>
+            <option value="-26">대구·경북 (-26분)</option>
+            <option value="-30">대전·세종·충청 (-30분)</option>
+            <option value="-32">광주·전라 (-32분)</option>
+            <option value="-28">강원 (-28분)</option>
+            <option value="-34">제주 (-34분)</option>
+            <option value="0">해외 / 보정 없음 (0분)</option>
+          </select>
+        </div>
+
+        <div class="privacy-notice">
+          <strong>개인정보 비저장 안내</strong>
+          <p>
+            입력하신 생년월일과 출생시간은 외부 서버로 전송되거나 저장되지 않으며,
+            현재 브라우저 화면에서만 계산 후 새로고침·종료 시 즉시 초기화됩니다.
+          </p>
+        </div>
+
+        <button type="submit" class="btn-submit">2027년 나의 운세 확인하기</button>
+      </form>
+    </main>
+
+    <section id="resultView" class="view-section" aria-live="polite">
+      <div class="result-topbar">
+        <button type="button" id="btnBackToInput" class="btn-outline">← 다시 입력하기</button>
+        <span class="std-note">2027 정미년(입춘 2/4 · 설날 2/7 기준)</span>
+      </div>
+
+      <article class="card summary-card">
+        <div class="card-header-meta">
+          <span class="user-badge" id="resUserBadge">나님의 2027년 사주 명반</span>
+          <span class="preview-chip" id="resCalcBadge">만세력 정밀 계산 완료</span>
+        </div>
+        <h2 class="result-headline" id="resHeadline">--</h2>
+        <p class="result-subline" id="resBirthSummary">--</p>
+        <p class="helper-text" id="resCorrectionNote" style="margin-top:-12px; margin-bottom:14px;">--</p>
+
+        <div class="pillars-grid" id="pillarsGrid">
+          <div class="pillar-item" id="pillarHourBox">
+            <span class="pillar-title">시주 (태어난 시)</span>
+            <div class="pillar-hanja" id="pillarHour">--<small>--</small></div>
+            <span class="pillar-el" id="pillarHourEl">--</span>
+          </div>
+          <div class="pillar-item highlight">
+            <span class="pillar-title">일주 (나 자신)</span>
+            <div class="pillar-hanja" id="pillarDay">--<small>--</small></div>
+            <span class="pillar-el" id="pillarDayEl">--</span>
+          </div>
+          <div class="pillar-item">
+            <span class="pillar-title">월주 (태어난 달)</span>
+            <div class="pillar-hanja" id="pillarMonth">--<small>--</small></div>
+            <span class="pillar-el" id="pillarMonthEl">--</span>
+          </div>
+          <div class="pillar-item">
+            <span class="pillar-title">년주 (태어난 해)</span>
+            <div class="pillar-hanja" id="pillarYear">--<small>--</small></div>
+            <span class="pillar-el" id="pillarYearEl">--</span>
+          </div>
+        </div>
+
+        <div class="daymaster-box">
+          <span>나의 핵심 일간:</span>
+          <strong id="resDayMaster">--</strong>
+        </div>
+        <div class="daymaster-box" style="margin-top:-8px;">
+          <span>2027 정미년 세운 기운:</span>
+          <strong id="resSeunRelation">--</strong>
+        </div>
+
+        <div class="elements-wrap">
+          <div class="elements-title" id="elementsTitle">오행 에너지 분포</div>
+          <div class="el-row">
+            <span class="el-name wood">목(木)</span>
+            <div class="el-track"><div class="el-fill wood" id="barWood" style="width: 20%;"></div></div>
+            <span class="el-pct" id="pctWood">20%</span>
+          </div>
+          <div class="el-row">
+            <span class="el-name fire">화(火)</span>
+            <div class="el-track"><div class="el-fill fire" id="barFire" style="width: 20%;"></div></div>
+            <span class="el-pct" id="pctFire">20%</span>
+          </div>
+          <div class="el-row">
+            <span class="el-name earth">토(土)</span>
+            <div class="el-track"><div class="el-fill earth" id="barEarth" style="width: 20%;"></div></div>
+            <span class="el-pct" id="pctEarth">20%</span>
+          </div>
+          <div class="el-row">
+            <span class="el-name metal">금(金)</span>
+            <div class="el-track"><div class="el-fill metal" id="barMetal" style="width: 20%;"></div></div>
+            <span class="el-pct" id="pctMetal">20%</span>
+          </div>
+          <div class="el-row">
+            <span class="el-name water">수(水)</span>
+            <div class="el-track"><div class="el-fill water" id="barWater" style="width: 20%;"></div></div>
+            <span class="el-pct" id="pctWater">20%</span>
+          </div>
+        </div>
+
+        <div class="lucky-grid">
+          <div class="lucky-item">
+            <span class="lucky-label">2027 보완 행운 색상</span>
+            <strong class="lucky-value" id="resLuckyColor">--</strong>
+          </div>
+          <div class="lucky-item">
+            <span class="lucky-label">2027 보완 행운 숫자</span>
+            <strong class="lucky-value" id="resLuckyNums">--</strong>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-tag">01 · 2027년 종합운</div>
+        <h3 class="card-title" id="resTotalTitle">--</h3>
+        <p class="card-lead" id="resTotalLead">--</p>
+        <p class="card-body" id="resTotalBody">--</p>
+        <div class="advice-callout">
+          <strong>2027년 종합 조언</strong>
+          <p id="resYearlyAdvice">--</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-tag">02 · 분야별 맞춤 운세</div>
+        <h3 class="card-title">생활 영역별 2027년 흐름</h3>
+
+        <div class="topic-list">
+          <div class="topic-item">
+            <div class="topic-head">
+              <span class="topic-badge">재물운</span>
+              <strong id="resWealthHead">--</strong>
+            </div>
+            <p id="resWealthBody">--</p>
+          </div>
+
+          <div class="topic-item">
+            <div class="topic-head">
+              <span class="topic-badge">직장·사업운</span>
+              <strong id="resCareerHead">--</strong>
+            </div>
+            <p id="resCareerBody">--</p>
+          </div>
+
+          <div class="topic-item">
+            <div class="topic-head">
+              <span class="topic-badge">애정운</span>
+              <strong id="resLoveHead">--</strong>
+            </div>
+            <p id="resLoveBody">--</p>
+          </div>
+
+          <div class="topic-item">
+            <div class="topic-head">
+              <span class="topic-badge">가족운</span>
+              <strong id="resFamilyHead">--</strong>
+            </div>
+            <p id="resFamilyBody">--</p>
+          </div>
+
+          <div class="topic-item">
+            <div class="topic-head">
+              <span class="topic-badge">학업·시험운</span>
+              <strong id="resStudyHead">--</strong>
+            </div>
+            <p id="resStudyBody">--</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card wellness-card">
+        <div class="card-tag">03 · 2027 건강관리 운세</div>
+        <h3 class="card-title" id="resHealthTitle">--</h3>
+        <p class="card-lead" id="resHealthLead">--</p>
+        <p class="card-body" id="resHealthBody">--</p>
+      </article>
+
+      <article class="card">
+        <div class="card-tag">04 · 2027 월별 운세 흐름</div>
+        <h3 class="card-title">1월 ~ 12월 월별 리듬 가이드</h3>
+        <p class="card-subdesc" id="resMonthSummary">--</p>
+        <div class="month-grid" id="monthGrid"></div>
+      </article>
+
+      <section class="health-bridge-section" aria-label="건강정보 및 건강검진 안내">
+        <div class="bridge-header">
+          <span class="bridge-badge">새해 건강관리 안내</span>
+          <h2 class="bridge-title" id="bridgeAgeTitle">2027년 새해, 정기적인 건강검진으로<br />건강한 한 해를 준비하세요</h2>
+          <p class="bridge-desc">
+            아래 안내는 사주 운세와 구분된 출생연도·성별 기반 공익 건강관리 정보입니다.
+          </p>
+        </div>
+
+        <div class="health-cards">
+          <div class="h-card">
+            <h3 id="ageGuideHeading">1. 연령대별 건강관리 포인트</h3>
+            <p id="ageGuideText"></p>
+          </div>
+
+          <div class="h-card">
+            <h3>2. 국가건강검진 대상 여부 확인 안내</h3>
+            <p>
+              국가건강검진 및 국가암검진 대상 여부는 출생연도뿐만 아니라 가입자 구분, 직종, 이전 수검 이력 및 검진 항목별 기준에 따라 달라질 수 있습니다.
+            </p>
+            <p class="h-sub">
+              정확한 본인 대상 여부는 <strong>국민건강보험공단 홈페이지(The건강보험)</strong> 또는 고객센터(1577-1000)에서 공식 확인하실 수 있습니다.
+            </p>
+          </div>
+
+          <div class="h-card">
+            <h3>3. 한국건강관리협회 부산서부지부 건강검진 안내</h3>
+            <p>
+              한국건강관리협회 부산서부지부(부산 사상구 학감대로 230)는 국민건강보험공단 국가건강검진과 생애주기별 맞춤형 종합건강검진, 예방접종 등 공익적 보건의료 서비스를 제공하고 있습니다.
+            </p>
+            <p class="h-sub">
+              * 본 테스트 프로토타입 단계에서는 외부 예약 시스템과 직접 연동되지 않으며, 안내 정보만 제공됩니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <p class="disclaimer">
+          ※ 본 서비스는 전통 명리학 원리를 바탕으로 제작된 새해 건강관리 캠페인 참고 콘텐츠이며, 과학적으로 입증된 미래 예측이나 의학적 진단·처방을 대체하지 않습니다.
+        </p>
+        <p class="copyright">
+          한국건강관리협회 부산서부지부 · 2027년 신년 운세 웹서비스 테스트 프로토타입
+        </p>
+      </footer>
+    </section>
+  </div>
+
+  <script src="js/saju-engine.js"></script>
+  <script src="js/fortune-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
