@@ -6,7 +6,7 @@
   <title>2027년 나의 운세, 가족의 운세, 그리고 새해 건강까지 | 한국건강관리협회 부산서부지부</title>
   <link rel="stylesheet" href="css/style.css" />
   <style>
-    /* 상단 히어로 배너 프리미엄 업그레이드 스타일 */
+    /* 상단 히어로 배너 프리미엄 스타일 */
     .hero-card.premium-hero {
       position: relative;
       overflow: hidden;
@@ -90,6 +90,33 @@
       padding: 4px 10px;
       border-radius: 6px;
     }
+    .cta-phone-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: #f0f7ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .cta-phone-box span {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f3d68;
+    }
+    .cta-phone-btn {
+      display: inline-block;
+      background: #0f3d68;
+      color: #ffffff !important;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+    }
   </style>
 </head>
 <body>
@@ -97,27 +124,27 @@
     <header class="site-header">
       <div class="header-inner">
         <div class="brand-badge">한국건강관리협회 부산서부지부</div>
-        <span class="season-tag">2027 정미년(丁未年) 새해 캠페인</span>
+        <span class="season-tag">2027 정미년(丁未年) 새해 인사</span>
       </div>
     </header>
 
     <main id="inputView" class="view-section active">
       <section class="hero-card premium-hero">
-        <div class="hero-top-pill">✦ 2027 정미년(丁未年) 새해 특별 기획</div>
+        <div class="hero-top-pill">✦ 내원객과 가족을 위한 2027 새해 선물</div>
         <h1 class="hero-title">
           2027년 나의 운세,<br />
           가족의 운세,<br />
           <span class="hero-title-accent">그리고 새해 건강까지</span>
         </h1>
         <p class="hero-desc">
-          2027년 새해 복 많이 받으세요.<br />
-          가벼운 마음으로 재미 삼아 살펴보시고,<br />
-          올 한 해 건강한 생활 리듬도 함께 챙겨보세요.
+          2027년 정미년 새해, 건강과 평안을 기원합니다.<br />
+          가벼운 마음으로 한 해의 흐름을 살펴보시고,<br />
+          소중한 가족의 새해 건강 가이드도 함께 확인해 보세요.
         </p>
         <div class="hero-feature-tags">
-          <span>#정통만세력 4주8글자</span>
-          <span>#오행균형분석</span>
-          <span>#새해건강가이드</span>
+          <span>#개인정보 비수집</span>
+          <span>#별명만으로 안심이용</span>
+          <span>#가족운세 함께보기</span>
         </div>
       </section>
 
@@ -136,7 +163,7 @@
             autocomplete="off"
           />
           <p class="helper-text" style="color: #0f3d68; font-weight: 600;">
-            * 개인정보는 일절 수집·저장되지 않습니다. 실명 대신 편하신 별명만 입력해 주세요.
+            * 회원가입이나 개인정보 저장 없이 편하신 별명만으로 안심하고 이용하실 수 있습니다.
           </p>
         </div>
 
@@ -204,7 +231,7 @@
             <option value="22:00">해시 (21:30 ~ 23:29)</option>
           </select>
           <p id="timeNotice" class="helper-text">
-            * 태어난 시간을 모르시면 체크해 주세요. 시주를 제외한 3주 기준으로 정밀 분석합니다.
+            * 태어난 시간을 모르시면 체크해 주세요. 시주를 제외한 3주 기준으로 분석합니다.
           </p>
         </div>
 
@@ -223,27 +250,27 @@
         </div>
 
         <div class="privacy-notice">
-          <strong>개인정보 비수집·비저장 안내</strong>
+          <strong>개인정보 비수집·비저장 원칙 안내</strong>
           <p>
             입력하신 별명, 생년월일, 출생시간 등 어떠한 개인정보도 외부 서버로 전송되거나 수집·저장되지 않습니다.
-            모든 계산은 현재 브라우저 화면에서만 처리되며, 새로고침 또는 창 종료 시 즉시 사라집니다.
+            모든 계산은 이용자님의 기기 화면에서만 일회성으로 처리되며, 창을 닫거나 새로고침하면 즉시 사라집니다.
           </p>
         </div>
 
-        <button type="submit" class="btn-submit">2027년 나의 운세 확인하기</button>
+        <button type="submit" class="btn-submit">2027 신년 운세 및 건강 리듬 보기</button>
       </form>
     </main>
 
     <section id="resultView" class="view-section" aria-live="polite">
       <div class="result-topbar">
-        <button type="button" id="btnBackToInput" class="btn-outline">← 다시 입력하기</button>
+        <button type="button" id="btnBackToInput" class="btn-outline">← 가족·다른 분 운세 보기</button>
         <span class="std-note">2027 정미년(입춘 2/4 · 설날 2/7 기준)</span>
       </div>
 
       <article class="card summary-card">
         <div class="card-header-meta">
           <span class="user-badge" id="resUserBadge">나님의 2027년 사주 명반</span>
-          <span class="preview-chip" id="resCalcBadge">만세력 정밀 계산 완료</span>
+          <span class="preview-chip" id="resCalcBadge">만세력 분석 완료</span>
         </div>
         <h2 class="result-headline" id="resHeadline">--</h2>
         <p class="result-subline" id="resBirthSummary">--</p>
@@ -424,9 +451,10 @@
             <p>
               한국건강관리협회 부산서부지부(부산 사상구 학감대로 230)는 국민건강보험공단 국가건강검진과 생애주기별 맞춤형 종합건강검진, 예방접종 등 전문 건강검진 의료 서비스를 제공하고 있습니다.
             </p>
-            <p class="h-sub">
-              * 본 테스트 프로토타입 단계에서는 외부 예약 시스템과 직접 연동되지 않으며, 안내 정보만 제공됩니다.
-            </p>
+            <div class="cta-phone-box">
+              <span>검진 상담 및 예약 문의 · 051-601-9700</span>
+              <a href="tel:051-601-9700" class="cta-phone-btn">전화 문의하기</a>
+            </div>
           </div>
         </div>
       </section>
@@ -436,7 +464,7 @@
           ※ 본 서비스는 전통 명리학 원리를 바탕으로 제작된 새해 건강관리 캠페인 참고 콘텐츠이며, 과학적으로 입증된 미래 예측이나 의학적 진단·처방을 대체하지 않습니다.
         </p>
         <p class="copyright">
-          한국건강관리협회 부산서부지부 · 2027년 신년 운세 웹서비스 테스트 프로토타입
+          한국건강관리협회 부산서부지부 · 2027 정미년 새해 건강 캠페인
         </p>
       </footer>
     </section>
