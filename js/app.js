@@ -1,4 +1,4 @@
-/* 4단계 완성판: 입력 폼 검증, 사주 엔진 실행, 개인별 운세 콘텐츠 매트릭스 및 연령별 건강정보 렌더링 */
+/* 4단계 완성판: 입력 폼 검증, 사주 엔진 실행, 개인별 운세 콘텐츠 매트릭스 및 오행·연령별 건강정보 렌더링 */
 document.addEventListener('DOMContentLoaded', () => {
   const yearSelect = document.getElementById('birthYear');
   const monthSelect = document.getElementById('birthMonth');
@@ -206,25 +206,58 @@ document.addEventListener('DOMContentLoaded', () => {
       })
       .join('');
 
-    // 출생연도 기반 연령대별 공익 건강관리 가이드 연동 (사주 영역과 엄격 분리)
+    // 출생연도 + 오행 균형 참고 기반 건강관리 및 정기검진 독려 연동
     const age2027 = 2027 - res.meta.solarYear;
     document.getElementById('bridgeAgeTitle').innerHTML =
-      `${res.meta.solarYear}년생(2027년 기준 만 ${age2027}세)을 위한<br />새해 건강관리 및 검진 안내`;
+      `${res.meta.solarYear}년생(2027년 기준 만 ${age2027}세),<br />올해는 꼭 건강검진 받으세요!`;
+
+    const elementHealthMap = {
+      '목': {
+        organs: '간 기능, 눈(시력·안구 피로), 근육·인대',
+        tip: '과로나 스트레스 누적 시 피로감이 쉽게 쌓일 수 있으므로 충분한 수면과 눈·간 건강 관리에 신경 써보세요.'
+      },
+      '화': {
+        organs: '심혈관·혈압 순환, 자율신경, 수면 리듬',
+        tip: '긴장감이 높아지기 쉬운 흐름이므로 규칙적인 유산소 운동과 혈압·혈당 등 기초 순환 지표를 살피는 것이 좋습니다.'
+      },
+      '토': {
+        organs: '위장·소화기 계통, 대사 균형',
+        tip: '불규칙한 식사나 자극적인 음식에 부담을 느끼기 쉬우므로 위장 건강과 규칙적인 식습관 유지에 유의해 보세요.'
+      },
+      '금': {
+        organs: '호흡기(기관지·폐), 피부·점막, 대장 리듬',
+        tip: '환절기 건조함과 호흡기 컨디션 변화에 민감할 수 있으므로 실내 습도 관리와 유산소 호흡 운동을 권장합니다.'
+      },
+      '수': {
+        organs: '신장·비뇨기, 체액·혈액 순환, 허리·관절',
+        tip: '수분 대사와 피로 회복력이 떨어지기 쉬우므로 평소 충분한 물 섭취와 하체·허리 스트레칭, 기초 대사 점검이 도움이 됩니다.'
+      }
+    };
+
+    const weakInfo = elementHealthMap[res.weakEl] || elementHealthMap['수'];
 
     let ageTitle = '';
     let ageDesc = '';
     if (age2027 < 20) {
-      ageTitle = '1. 청소년기(만 19세 이하) 건강관리 포인트';
-      ageDesc = '성장기 올바른 식습관과 규칙적인 수면이 중요한 시기입니다. 시력, 구강, 척추 건강을 정기적으로 살피고 학교 및 국가 학생건강검진 일정을 확인해 보세요.';
+      ageTitle = `1. ${res.meta.name}님의 오행 건강 참고 및 청소년기 검진 포인트`;
+      ageDesc =
+        `[전통 오행 참고] 사주 원국에서 ${res.weakEl}(${getElementHanja(res.weakEl)}) 기운이 상대적으로 낮아, 전통 명리학에서는 ${weakInfo.organs} 영역의 생활 리듬을 살피는 것을 권장합니다. ${weakInfo.tip} ` +
+        `또한 만 19세 이하 청소년기는 성장기 올바른 식습관과 시력·구강·척추 점검이 중요한 시기이므로 올해 꼭 정기 건강검진을 받아보세요.`;
     } else if (age2027 < 40) {
-      ageTitle = '1. 청장년층(20~30대) 건강관리 포인트';
-      ageDesc = '학업·직장 생활로 불규칙한 식습관과 스트레스가 쌓이기 쉬운 시기입니다. 증상이 없더라도 혈압·혈당·간 기능 등 기초 대사 지표와 생활습관병 예방을 위한 정기 점검을 권장합니다.';
+      ageTitle = `1. ${res.meta.name}님의 오행 건강 참고 및 청장년층 검진 포인트`;
+      ageDesc =
+        `[전통 오행 참고] 사주 원국에서 ${res.weakEl}(${getElementHanja(res.weakEl)}) 기운이 상대적으로 낮아, 전통 명리학에서는 ${weakInfo.organs} 영역의 생활 리듬을 살피는 것을 권장합니다. ${weakInfo.tip} ` +
+        `특히 20~30대는 직장·학업 스트레스로 증상이 없어도 대사 지표가 변하기 쉬운 시기이므로 올해는 꼭 정기 건강검진을 받으세요!`;
     } else if (age2027 < 65) {
-      ageTitle = '1. 중장년층(40~64세) 건강관리 포인트';
-      ageDesc = '심뇌혈관 질환과 주요 암의 조기 발견이 무엇보다 중요한 시기입니다. 정기적인 국가건강검진과 개인별 생활습관·가족력을 고려한 맞춤형 건강검진으로 건강을 체계적으로 관리하세요.';
+      ageTitle = `1. ${res.meta.name}님의 오행 건강 참고 및 중장년층 검진 포인트`;
+      ageDesc =
+        `[전통 오행 참고] 사주 원국에서 ${res.weakEl}(${getElementHanja(res.weakEl)}) 기운이 상대적으로 낮아, 전통 명리학에서는 ${weakInfo.organs} 영역의 생활 리듬을 살피는 것을 권장합니다. ${weakInfo.tip} ` +
+        `특히 40~64세 중장년층은 심뇌혈관 질환과 주요 암의 조기 발견이 무엇보다 중요한 시기이므로, 올해는 꼭 정기 건강검진을 받으세요!`;
     } else {
-      ageTitle = '1. 시니어층(65세 이상) 건강관리 포인트';
-      ageDesc = '만성질환의 꾸준한 관리와 함께 근력, 골밀도, 인지 건강 등 전반적인 신체 기능을 주기적으로 점검하는 것이 중요합니다. 무리하지 않는 규칙적인 걷기와 정기 검진을 실천해 보세요.';
+      ageTitle = `1. ${res.meta.name}님의 오행 건강 참고 및 시니어층 검진 포인트`;
+      ageDesc =
+        `[전통 오행 참고] 사주 원국에서 ${res.weakEl}(${getElementHanja(res.weakEl)}) 기운이 상대적으로 낮아, 전통 명리학에서는 ${weakInfo.organs} 영역의 생활 리듬을 살피는 것을 권장합니다. ${weakInfo.tip} ` +
+        `특히 65세 이상 시니어층은 만성질환 관리와 근력·골밀도·인지 건강의 주기적 점검이 필수적이므로, 올해는 꼭 정기 건강검진을 받으세요!`;
     }
     document.getElementById('ageGuideHeading').textContent = ageTitle;
     document.getElementById('ageGuideText').textContent = ageDesc;
